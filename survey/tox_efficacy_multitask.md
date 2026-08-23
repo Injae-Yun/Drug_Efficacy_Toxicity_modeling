@@ -45,13 +45,13 @@
 | [ChemProp multi-task](https://github.com/chemprop/chemprop) | 여러 label column → `--target_columns` |
 | [DGL-LifeSci](https://github.com/awslabs/dgl-lifesci) | 분자 GNN 유틸 |
 
-## 5. 공고 연결
+## 5. 실무 연결
 
-공고의 "효능 + 독성 예측" 은 **정의상 multi-task** 문제:
+실무 과제의 "효능 + 독성 예측" 은 **정의상 multi-task** 문제:
 - Head 1: on-target knockdown 효율
 - Head 2: off-target (mismatched mRNA) 교차 반응
 - Head 3: hepatotoxicity risk
-- Head 4: 신경독성 등 CNS-specific (소바젠 특화)
+- Head 4: 신경독성 등 CNS-specific
 
 → **공유 ASO encoder (서열 + 화학수식) + task별 head** 가 가장 자연스러운 설계.
 

@@ -92,7 +92,7 @@
 - 현재 architecture (단순 1D CNN flat) 는 이 cross-feature 를 잘 못 잡음.
 - ASO-specific 사전학습 (modified nt 포함된 backbone embedding) 이 필요한 영역.
 
-## 실무 시사 (Sovargen-like 회사 관점)
+## 실무 시사 (ASO 신약개발 현장 관점)
 
 - RNA-FM 같은 generic foundation model 만 얹어서는 ASO efficacy 모델의 OOD 성능 dramatic 개선 어려움.
 - 진짜 가치 있는 방향:

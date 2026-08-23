@@ -45,13 +45,13 @@ Drug-Induced Liver Injury(DILI)는 **임상 3상 이후 약물 철수의 최대 
 - **Reactive metabolite formation** (구조 alert — 친전자성 그룹)
 - **Bile acid transport inhibition** (BSEP, MRP 등)
 
-## 4. ASO 적용성 — 왜 이 섹션이 공고와 직결되는가
+## 4. ASO 적용성 — 왜 이 섹션이 실무와 직결되는가
 
 - ASO 독성의 최대 걸림돌 역시 **hepatotoxicity** (gapmer ASO → 간세포에서 RNase H1 의존성 pre-mRNA 무차별 분해).
 - [Burel et al., Nucleic Acid Ther 2013 (PMC3760025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3760025/) — ASO 서열 + 수식 패턴으로 hepatotox 예측 (dinucleotide feature + Random Forest, 80% accuracy).
 - [bioRxiv 2025.10.29](https://www.biorxiv.org/content/10.1101/2025.10.29.685292v1) — RNase H 매개 ASO 효능 모델링. on-target efficacy ↔ off-target hepatotox이 서로 교환되는 axis.
 
-→ **같은 "서열 + 화학수식 → 간독성" 프레임을 소분자 QSAR에서 ASO로 바로 옮길 수 있음.** 공고 핵심.
+→ **같은 "서열 + 화학수식 → 간독성" 프레임을 소분자 QSAR에서 ASO로 바로 옮길 수 있음.** 실무 핵심.
 
 ## 5. 체크리스트
 

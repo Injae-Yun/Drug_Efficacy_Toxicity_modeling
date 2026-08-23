@@ -1,7 +1,7 @@
 # Stage 7 — Multi-task ASO Efficacy + Toxicity Proxy
 
 ## 목적
-Stage 6.5 의 single-task efficacy 모델을 **multi-task (efficacy + toxicity proxy)** 로 확장. 공고가 요구하는 "효능과 독성 동시 예측" 의 prototype.
+Stage 6.5 의 single-task efficacy 모델을 **multi-task (efficacy + toxicity proxy)** 로 확장. 실무에서 요구되는 "효능과 독성 동시 예측" 의 prototype.
 
 ASO 토xicity 라벨이 직접 부재한 한계 안에서:
 - **Toxicity proxy = `Inhibition(%) < 10`** (binary): "ineffective ASO design / off-target effect" 의 통합 신호
@@ -87,14 +87,14 @@ Joint loss = MSE_eff + λ * BCE_tox (λ=1.0)
 
 ## Toxicity prediction 자체 평가
 
-- random AUROC 0.83 / AUPRC 0.50: **공고의 "독성 예측" 기능 PoC 수준 작동**
+- random AUROC 0.83 / AUPRC 0.50: **실무 과제의 "독성 예측" 기능 PoC 수준 작동**
 - 13.5% positive class 에서 AUPRC 0.50 = baseline 0.135 의 **3.7×** → 의미있는 minority class 학습
 - unseen_target gene 에서 AUPRC 0.20 ≈ baseline → OOD 에서 toxicity 는 RNA-FM/multi-task 도움 못 받음
 
-## 공고 직결 메시지
+## 실무 직결 메시지
 
 1. **Multi-task framework 작동 검증**: shared encoder + dual head + joint loss 구조가 정상 학습.
-2. **Toxicity proxy 도 적정 수준 (AUROC 0.83)**: 공고 "효능 + 독성 동시 예측" 의 baseline PoC.
+2. **Toxicity proxy 도 적정 수준 (AUROC 0.83)**: 직무 "효능 + 독성 동시 예측" 의 baseline PoC.
 3. **OOD generalization 의 누적 전략**: Stage 6 v2 → 6.5 → 7 의 누적 +0.16 (0.186 → 0.350) 처럼 single technique silver bullet 없고 **여러 inductive prior 결합** 이 답.
 4. **그러나 unseen_target r=0.35 는 여전히 실용 미달** (deployment 가능 r ≥ 0.5). 추가 leverage 후보:
    - Target mRNA context (mRNA 서열 + accessibility)
@@ -133,7 +133,7 @@ PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe \
 
 ## Stage 7 결론 / 프로젝트 마무리
 
-**Stage 1-7 누적 진행으로 공고 직무에 필요한 capability 전 영역 커버**:
+**Stage 1-7 누적 진행으로 대상 직무에 필요한 capability 전 영역 커버**:
 - ✅ GNN / Transformer / RNA-FM 사전학습 활용
 - ✅ Multi-task learning (positive transfer 정량 증명)
 - ✅ Foundation model 전이학습 (MolFormer, RNA-FM)

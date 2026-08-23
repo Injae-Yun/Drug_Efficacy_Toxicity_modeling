@@ -70,7 +70,7 @@ mRNA (57, 640) + siRNA_aligned (57, 640)  -> concat  (57, 1280)  ← 원래 fusi
 | 5.6d | fused full 57 (light) | 0.599 | 0.579 | -0.020 | 0.18 | flank dilution |
 | 5.6e | fused full 57 (native 1280) | 0.563 | 0.575 | +0.012 | 0.65 | overfit |
 
-## 공고 시사
+## 실무 시사
 
 ASO/siRNA neural drug design 의 실무 메시지:
 1. **데이터 규모가 model size 의 상한 결정**. 수천 단위 데이터에 foundation-model-scale transformer 무리.

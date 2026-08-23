@@ -61,11 +61,11 @@
 | H2 (개정): rnafm_seq > onehot_cnn | +0.02 | **-0.024** | ❌ 반례 — pretraining 이 이 task 에서 이득 없음 |
 | H3 (개정): onehot_cnn > onehot (위치 정보 반영) | +0.02 | **+0.066 (p=0.001)** | ✅ 대폭 통과 |
 
-H2 의 반례가 특히 값진 **negative result**. 공고가 요구하는 "ASO 서열·조성 기반 효능 예측" 도메인에서 **맹목적인 foundation model 적용은 실패 가능** 이 라는 경고.
+H2 의 반례가 특히 값진 **negative result**. 실무에서 요구되는 "ASO 서열·조성 기반 효능 예측" 도메인에서 **맹목적인 foundation model 적용은 실패 가능** 이 라는 경고.
 
-## 공고 매핑
+## 실무 연결
 - ✅ **"RNA 서열 분석·구조 예측"** — 19nt 서열 직접 처리 파이프라인
-- ✅ **"서열·조성 기반 DL 모델"** — 공고 본 직무 proxy 실험
+- ✅ **"서열·조성 기반 DL 모델"** — 핵심 직무 proxy 실험
 - ✅ **Transformer + 1D CNN** 두 아키텍처 체득
 - ✅ **사전학습 모델의 한계 진단** — inductive bias mismatch 경험
 

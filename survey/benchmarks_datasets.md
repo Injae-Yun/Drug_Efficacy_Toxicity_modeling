@@ -14,7 +14,7 @@
 | **AMES** | 7,255 | TDC | 돌연변이성 |
 | **LD50** | ~7,500 | TDC | 회귀 (쥐 경구 LD50) |
 | **Carcinogens** | ~280 | TDC | Binary |
-| **BBB-Martins** | 2,000 | TDC | 뇌혈관장벽 투과 (CNS용, 소바젠 관련) |
+| **BBB-Martins** | 2,000 | TDC | 뇌혈관장벽 투과 (CNS 적응증 관련) |
 
 설치: `pip install PyTDC` → `from tdc.benchmark_group import admet_group` → 22 task 일괄 실행.
 

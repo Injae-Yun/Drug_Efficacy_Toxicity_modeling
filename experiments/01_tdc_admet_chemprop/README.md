@@ -47,7 +47,7 @@
 3. **FFN 용량 매칭이 중요** — 그래프 임베딩 300차 + RDKit 200차 = 500차원 입력을 1 hidden layer로 압축하면 seed 2/3에서 학습 실패. `n_layers=3, dropout=0.1`이 필수.
 4. **Patience 25** 가 patience 15보다 안정 — 초기 convergence 이후 RDKit 피쳐 integration 에 추가 epoch 필요.
 
-## 공고 매핑
+## 실무 연결
 - ✅ **GNN 기반 모델 개발** (D-MPNN)
 - ✅ **Python 딥러닝 파이프라인**
 - ✅ **Bioinformatics 독성 데이터 처리** (TDC DILI)

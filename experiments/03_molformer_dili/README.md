@@ -55,7 +55,7 @@
 | H3: VRAM < 8 GB | < 8 GB | fine-tune 시 ~4 GB (bf16) | ✅ 통과 |
 | **리더보드 재현 (0.886)** | 0.886 | 0.895 (fine-tune) | ✅ **초과 달성** |
 
-## 공고 매핑
+## 실무 연결
 - ✅ **"Transformer 기반 연구/개발 경험"** — MolFormer fine-tune + frozen probe 두 패턴 모두
 - ✅ 사전학습-전이학습 워크플로 체득 (HuggingFace 로드 → custom head)
 - ✅ 적절한 precision 선택 / 디버깅 (fp16/bf16/fp32 trade-off)

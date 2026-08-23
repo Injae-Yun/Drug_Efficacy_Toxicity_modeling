@@ -80,7 +80,7 @@ MLP(128 → 128 → 1)
 | ~~cross-attn (broken)~~ | ~~0.324~~ | ~~0.491~~ | ~~+0.167~~ | **illusory** (onehot broken) |
 | **transformer (proper)** | 0.598 | 0.598 | **-0.001 (p=0.96)** | **true comparison** — mean 동등, std 1/3 |
 
-## 공고 매핑 (정정)
+## 실무 연결 (정정)
 
 - ✅ **"Transformer 기반 경험"** — proper cross-attn transformer (token embedding + posenc + MHA) 구현. Stage 3 의 MolFormer 와 결합하면 "SMILES + RNA 모두 transformer" 포트폴리오.
 - ✅ **Pretraining 가치의 정량 평가** — mean vs std 분해해서 분석.

@@ -53,7 +53,7 @@
 - Multi-task (5 seed): 총 ~7분
 - **Multi-task 쪽이 전체 더 빠름** (하나의 학습으로 3 task 예측)
 
-## 공고 매핑
+## 실무 연결
 - ✅ "Multi-task learning" 경험
 - ✅ Shared encoder + task-specific heads 아키텍처 설계
 - ✅ Positive/negative transfer 현상 정량 분석
@@ -75,6 +75,6 @@ PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe experiments/02_multitask_admet/t
 
 ## Stage 2 종료. 다음 Stage 후보:
 
-- **Stage 3 (MolFormer fine-tune)** — 공고 "Transformer 기반 경험" 직결
-- Stage 4 (GDSC omics-based response) — 공고 "세포별 발현량 기반 효능" 직결
-- Stage 5 (ASO efficacy) — 공고 본 직무 직접 재현
+- **Stage 3 (MolFormer fine-tune)** — 직무 "Transformer 기반 경험" 직결
+- Stage 4 (GDSC omics-based response) — 직무 "세포별 발현량 기반 효능" 직결
+- Stage 5 (ASO efficacy) — 핵심 직무 직접 재현

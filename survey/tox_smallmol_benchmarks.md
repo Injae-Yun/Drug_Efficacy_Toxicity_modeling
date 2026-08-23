@@ -48,9 +48,9 @@
 3. MolFormer pretrained → frozen encoder + linear probe 비교.
 4. 지표: ROC-AUC (classification), MAE (regression), **leaderboard submission format** 준수.
 
-## 5. 공고(Sovargen)와의 연결
+## 5. ASO / CNS 도메인과의 연결
 
-- 공고 키워드 "Transformer, GNN 기반 연구/개발 경험" → **MolFormer(Transformer) + ChemProp(GNN) 둘 다 체득 필요**.
+- 직무 키워드 "Transformer, GNN 기반 연구/개발 경험" → **MolFormer(Transformer) + ChemProp(GNN) 둘 다 체득 필요**.
 - "서열/조성 정보 기반 DL 모델" → SMILES는 화학의 "서열", ECFP/graph는 "조성". 같은 방법론을 ASO(nucleotide sequence + 화학 modification)로 옮기면 자연스럽게 도메인 전이.
 
 ## Sources

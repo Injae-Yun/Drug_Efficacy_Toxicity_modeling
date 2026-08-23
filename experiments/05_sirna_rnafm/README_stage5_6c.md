@@ -89,7 +89,7 @@ Cross-attention 을 제거하고 **짝지어진 per-position input + self-attent
 | Pretrained + 구조 prior = 유의 gain | ✅ +0.030 p=0.022 (최초 유의) |
 | 실질 ceiling 돌파 | ❌ 0.609 에 정확히 맞춤 (baseline tie) |
 
-## 공고 관점 결정적 메시지
+## 실무 관점 결정적 메시지
 
 ASO/siRNA 같은 **duplex-based RNA therapeutic task** 에서 foundation model 을 제대로 활용하려면:
 
@@ -98,7 +98,7 @@ ASO/siRNA 같은 **duplex-based RNA therapeutic task** 에서 foundation model �
 3. **Cross-attention 단독 부족** (Stage 5.6b 증명, RNA-FM 기여 없음)
 4. ✅ **Biophysical 구조 prior (base-pair alignment) 를 input/architecture 에 명시화해야 RNA-FM 이 유의미 기여** (Stage 5.6c)
 
-소바젠이 ASO 효능 예측 모델 개발할 때, **단순히 ChemBERTa/RNA-FM 같은 foundation model 을 얹는 것이 아니라 duplex structure prior 를 아키텍처에 박아야** 실질 이득이 나온다는 것. Stage 5 전체 (5 → 5.5 → 5.6 → 5.6b → 5.6c) 가 이 결론으로 수렴.
+ASO 효능 예측 모델을 개발할 때, **단순히 ChemBERTa/RNA-FM 같은 foundation model 을 얹는 것이 아니라 duplex structure prior 를 아키텍처에 박아야** 실질 이득이 나온다는 것. Stage 5 전체 (5 → 5.5 → 5.6 → 5.6b → 5.6c) 가 이 결론으로 수렴.
 
 ## 파일
 - [`train_sirna_fused.py`](train_sirna_fused.py)

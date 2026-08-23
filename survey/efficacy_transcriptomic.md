@@ -2,7 +2,7 @@
 
 **핵심 아이디어.** 약물 투여 후 **세포의 유전자 발현 변화 프로파일** 이 그 약의 표현형·기전·효능을 요약한다. 이 프로파일을 AI로 예측하거나, 이 프로파일로부터 효능/반응/부작용을 역예측한다.
 
-공고의 "DNA/RNA/Protein 발현량(세포/장기별)의 변화 기반 효능·독성 예측" 에 **가장 직접 대응** 하는 접근.
+실무 과제의 "DNA/RNA/Protein 발현량(세포/장기별)의 변화 기반 효능·독성 예측" 에 **가장 직접 대응** 하는 접근.
 
 ## 1. 공개 자원
 
@@ -50,7 +50,7 @@
 
 ### 2.4 Phenotype multiplex
 
-- [PLoS Comp Biol "Dose-dependent multiplex phenotype"](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1010367) — AD drug repurposing에 적용. 사용자가 관심있는 neuroscience와 연결 (소바젠 CNS pipeline).
+- [PLoS Comp Biol "Dose-dependent multiplex phenotype"](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1010367) — AD drug repurposing에 적용. CNS 파이프라인 및 neuroscience 도메인과 연결되는 지점.
 
 ## 3. 파이프라인 템플릿
 
@@ -66,7 +66,7 @@
     └── toxicity binary (DILI, Tox21)
 ```
 
-이 템플릿이 **공고 이상적 아키텍처** 에 가깝다. 공고는 "sequence/composition → efficacy + toxicity" 이지만 뼈대는 동일.
+이 템플릿이 **이상적 아키텍처** 에 가깝다. 대상 직무는 "sequence/composition → efficacy + toxicity" 이지만 뼈대는 동일.
 
 ## 4. 로컬 구현 현실
 
@@ -77,7 +77,7 @@
 ## 5. ASO 적용성
 
 - ASO는 mRNA 억제를 목표로 하므로 **정의상 "transcriptomic-targeting drug"**. 효능 지표가 곧 타깃 유전자 knockdown % → L1000/RNA-seq 데이터와 완벽히 매치.
-- 소바젠 파이프라인(SVG105는 mTOR pathway)도 "타깃 유전자 발현 억제 → downstream pathway 변화" 로 이해 가능.
+- ASO 치료제 파이프라인(예: mTOR pathway 타깃)도 "타깃 유전자 발현 억제 → downstream pathway 변화" 로 이해 가능.
 - → **ASO efficacy 예측 = "ASO 서열 → 타깃 mRNA Δexpression + off-target Δexpression 프로파일 예측"** 으로 재정의 가능.
 
 ## Sources

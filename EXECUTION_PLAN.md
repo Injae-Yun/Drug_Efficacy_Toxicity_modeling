@@ -1,6 +1,6 @@
 # Execution Plan — 효능/독성 예측 AI 재현 로드맵
 
-재현 대상: 소바젠 공고의 직무 = "후보 분자의 cell/animal 독성·효능 데이터로부터 서열·조성·구조 기반 DL 모델 개발".
+재현 대상: "후보 분자의 cell/animal 독성·효능 실험 데이터로부터 서열·조성·구조 기반 DL 모델을 개발한다"는 핵산·소분자 신약개발 AI의 핵심 과제.
 
 전략: **Modality-agnostic 방법론 먼저 체화 → ASO/omics 확장 → 멀티모달 통합.**
 
@@ -12,7 +12,7 @@
 5. **성공 기준** — "이 정도 나오면 다음으로" 의 임계값
 6. **산출물** — 노트북, metrics.csv, 짧은 reflection
 7. **소요** — 시간 예측
-8. **공고 매핑** — 어느 키워드 체득으로 이어지는가
+8. **실무 연결** — 어느 키워드 체득으로 이어지는가
 
 모든 실험은 `experiments/NN_<name>/` 아래에 두고, 노트북은 `run.ipynb`, 메트릭은 `metrics.csv`, 결론은 `README.md` 로 정리.
 
@@ -56,7 +56,7 @@ ChemProp(D-MPNN)을 DILI task에 학습시켜 TDC 리더보드 성능에 근접.
 ### 소요
 약 **1-2시간** (코드 작성 + 5 seed 학습 + 노트 정리 포함).
 
-### 공고 매핑
+### 실무 연결
 ✅ "GNN 기반 모델 개발" · ✅ "Python 딥러닝" · ✅ "Bioinformatics 관련 데이터"
 
 ---
@@ -95,7 +95,7 @@ Stage 1의 single-task → **multi-task 공동 학습** 확장. "독성 여러 �
 ### 소요
 **반일~1일**.
 
-### 공고 매핑
+### 실무 연결
 ✅ "Multi-task" · ✅ "Omics 스타일 통합" 개념 체득
 
 ---
@@ -103,7 +103,7 @@ Stage 1의 single-task → **multi-task 공동 학습** 확장. "독성 여러 �
 ## Stage 3 — MolFormer fine-tune vs ChemProp
 
 ### 목표
-사전학습 대규모 SMILES transformer(IBM MolFormer, 1.1B 분자 pretrain) 를 **frozen encoder + linear probe** 및 **full fine-tune** 으로 DILI에 적용. Transformer 계열 성능 비교 + 공고 "Transformer 기반 경험" 키워드 직접 체득.
+사전학습 대규모 SMILES transformer(IBM MolFormer, 1.1B 분자 pretrain) 를 **frozen encoder + linear probe** 및 **full fine-tune** 으로 DILI에 적용. Transformer 계열 성능 비교 + 직무 "Transformer 기반 경험" 키워드 직접 체득.
 
 ### 데이터
 Stage 1 동일 (DILI 475, 5 seeds).
@@ -127,7 +127,7 @@ Stage 1 동일 (DILI 475, 5 seeds).
 ### 소요
 **1일** (HF 모델 다운 + 튜닝).
 
-### 공고 매핑
+### 실무 연결
 ✅ "Transformer 기반 연구/개발 경험" — 가장 직접 매핑
 
 ---
@@ -135,7 +135,7 @@ Stage 1 동일 (DILI 475, 5 seeds).
 ## Stage 4 — Omics 반응 예측 (GDSC · DIPK 스타일)
 
 ### 목표
-**"세포주 오믹스 → 약물 IC50"** 예측 파이프라인 구축. 공고의 "cell별 발현량 기반 효능 예측"에 대응. omics-based 접근 입문.
+**"세포주 오믹스 → 약물 IC50"** 예측 파이프라인 구축. 실무 과제의 "cell별 발현량 기반 효능 예측"에 대응. omics-based 접근 입문.
 
 ### 데이터
 - **GDSC v2**: 1,000+ 암세포주 × 300+ 약물 × IC50 (LN).
@@ -165,7 +165,7 @@ Stage 1 동일 (DILI 475, 5 seeds).
 ### 소요
 **2-3일**.
 
-### 공고 매핑
+### 실무 연결
 ✅ "DNA/RNA 발현량 기반 효능 예측" · ✅ "Omics data 분석" · ✅ "세포별 독성·효능"
 
 ---
@@ -173,7 +173,7 @@ Stage 1 동일 (DILI 475, 5 seeds).
 ## Stage 5 — ASO Efficacy (Huesken siRNA 또는 ASOptimizer data)
 
 ### 목표
-공고 핵심 task 직접 접근 — **서열 기반 oligonucleotide knockdown % 예측**. siRNA 데이터(공개 중 가장 크고 정돈된 것)로 시작하고, 가능하면 ASOptimizer 데이터로 확장.
+핵심 task 직접 접근 — **서열 기반 oligonucleotide knockdown % 예측**. siRNA 데이터(공개 중 가장 크고 정돈된 것)로 시작하고, 가능하면 ASOptimizer 데이터로 확장.
 
 ### 데이터
 - **Huesken**: 2,431 siRNA, 21nt × knockdown % (회귀).
@@ -203,15 +203,15 @@ Stage 1 동일 (DILI 475, 5 seeds).
 ### 소요
 **3-5일** (RNA-FM 설치 + 실험).
 
-### 공고 매핑
-✅ **공고 핵심 직무 그 자체** · ✅ "RNA 서열 분석" · ✅ "서열·조성 기반 DL"
+### 실무 연결
+✅ **핵심 직무 그 자체** · ✅ "RNA 서열 분석" · ✅ "서열·조성 기반 DL"
 
 ---
 
 ## Stage 6 — ASO 효능 + 화학 modification 대규모 학습 (ASOptimizer 36k)
 
 ### 목표
-**ASO 서열 + chemical modification pattern + cell-line context → 효능(Inhibition %) 예측.** 공고 직무에 가장 가까운 setup. Huesken siRNA(2.4k, 19nt only, no modification) 의 한계를 넘어 chemical 조성까지 다룬다.
+**ASO 서열 + chemical modification pattern + cell-line context → 효능(Inhibition %) 예측.** 대상 직무에 가장 가까운 setup. Huesken siRNA(2.4k, 19nt only, no modification) 의 한계를 넘어 chemical 조성까지 다룬다.
 
 ### 데이터 — ASOptimizer dataset
 - 출처: `Spidercores/ASOptimizer` GitHub `dataset/experiments_with_smiles.csv` (44 MB)
@@ -253,7 +253,7 @@ Unseen target gene split: 위 값에서 -0.15~0.25 하락 예상.
 ### 소요
 **1-2일** (단순 baseline) — 3일+ (multi-modal + 4 split 비교)
 
-### 공고 매핑
+### 실무 연결
 - ✅ **"ASO 서열·조성 기반 효능 예측"** — 정확히 이 task
 - ✅ Multi-modal (sequence + chemical modification + cell context)
 - ✅ Generalization split 분석 (Stage 4 + 5 lessons 결합)
@@ -264,7 +264,7 @@ Unseen target gene split: 위 값에서 -0.15~0.25 하락 예상.
 ## Stage 7 — 통합 PoC: ASO Multi-task Multimodal
 
 ### 목표
-Stage 5(효능) + Stage 6(독성) + 가능하면 Stage 4(오믹스) 통합 한 모델에서 동시 예측. 공고에서 찾는 최종 형태.
+Stage 5(효능) + Stage 6(독성) + 가능하면 Stage 4(오믹스) 통합 한 모델에서 동시 예측. 실무에서 요구되는 최종 형태.
 
 ### 아키텍처 (가설)
 ```
@@ -300,8 +300,8 @@ Stage 5 (Huesken siRNA) + Stage 6 (ASOptimizer ASO efficacy) 합본. 단일 효�
 ### 소요
 **1-2주**.
 
-### 공고 매핑
-✅ **공고 이상적 후보 프로파일 완성 형태**
+### 실무 연결
+✅ **이상적 역량 프로파일 완성 형태**
 
 ---
 
@@ -315,7 +315,7 @@ Stage 5 (Huesken siRNA) + Stage 6 (ASOptimizer ASO efficacy) 합본. 단일 효�
 | 4 | Stage 6 | ASO 독성 재현 |
 | 5-6 | Stage 7 | 통합 PoC + 포트폴리오 정리 |
 
-Stage 1-4만 해도 공고 지원 이력서에 "최신 약물 효능/독성 SOTA 벤치마크 재현, 리더보드 근접 수준" 으로 쓸 수 있는 수준.
+Stage 1-4만 해도 포트폴리오에 "최신 약물 효능/독성 SOTA 벤치마크 재현, 리더보드 근접 수준" 으로 쓸 수 있는 수준.
 
 ---
 

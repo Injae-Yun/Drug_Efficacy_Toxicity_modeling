@@ -48,11 +48,11 @@ Paired t-test (Stage 5.5 내): `catseq_rnafm − catseq_onehot` = **+0.013, p=0.
 
 즉 **Stage 5 의 negative result 는 근본적**: siRNA efficacy task 에서 RNA-FM 을 쓰려면 단순 전이로는 안 되고 **(a) antisense-sense duplex 구조 모델링** 이나 **(b) ASO 특화 사전학습** 이 필요.
 
-## 공고 관점 시사
+## 실무 관점 시사
 
 - **"Foundation model + 단순 head" 전략의 실패 사례** 확보 — 제너릭 approach 가 언제 안 통하는지 증명.
 - ASO 신약개발 실무에서는 **(i) 서열-구조 관계 (duplex, secondary structure) 를 명시적으로 모델링** 해야 pretraining 의 이득이 나옴.
-- 소바젠 같은 회사의 in-house 데이터는 ASO (gapmer) + chemical modification + cell-specific efficacy 조합이므로, **도메인 특화 사전학습 or multi-modal architecture** 필요성 입증.
+- ASO 신약개발 현장의 in-house 데이터는 ASO(gapmer) + chemical modification + cell-specific efficacy 조합이므로, **도메인 특화 사전학습 또는 multi-modal architecture** 의 필요성이 입증됨.
 
 ## 다음 시도 후보 (선택)
 

@@ -2,7 +2,7 @@
 
 ## 목표
 ASO **서열 + chemical modification + cell context → Inhibition(%)** 회귀.
-공고 "ASO 서열·조성 기반 효능 예측" 직무에 가장 가까운 setup.
+직무 "ASO 서열·조성 기반 효능 예측" 직무에 가장 가까운 setup.
 
 ## 데이터
 - 출처: ASOptimizer GitHub `dataset/experiments_with_smiles.csv` (44 MB)
@@ -81,7 +81,7 @@ v1 에서 발견한 두 artifact (mean collapse, chem-cell bias inflation) 차�
 ### 1. Chemical pattern 의 진짜 가치는 **in-distribution 마이너 효과만**
 - random/unseen_isis: +0.025-0.028 (작지만 통계적으로 유의)
 - OOD: 효과 없음 (target gene) 또는 손해 (cell line)
-- **공고에서 "조성"의 의의를 과대평가 금지**: 36k 데이터 분석 결과 chem pattern 의 generalization 기여는 약함
+- **"조성"의 의의를 과대평가 금지**: 36k 데이터 분석 결과 chem pattern 의 generalization 기여는 약함
 
 ### 2. OOD 에서 chem pattern 이 **오히려 손해** 인 이유
 - chem pattern (`CCCddddddddddCCC` 등) 은 데이터에서 **implicit cell-type proxy** (HepaRG=cEt, HepG2=MOE, 신경=LNA)
@@ -105,9 +105,9 @@ v1 에서 발견한 두 artifact (mean collapse, chem-cell bias inflation) 차�
 | H3: chem pattern +0.03 | OOD에서 +0.22 | random/unseen_isis 에서 +0.025-0.028 | 보정: in-distribution 한정 통과 |
 | H4: random vs unseen target gap ≥ 0.20 | -0.37 | **-0.48** | ✅ 더 큰 gap 확인 |
 
-## 공고 직결 메시지 (정정)
+## 실무 직결 메시지 (정정)
 
-1. **Random split 결과 (r=0.67)** 는 reasonable baseline. 공고의 "ASO 서열·조성 기반 효능 예측" 가능성 검증.
+1. **Random split 결과 (r=0.67)** 는 reasonable baseline. 실무 과제의 "ASO 서열·조성 기반 효능 예측" 가능성 검증.
 2. **"조성" 의 가치 ≠ silver bullet**: in-distribution 에서만 +0.025, OOD 에서 효과 없음. 단순 chem pattern 만으로 새 타깃/세포 일반화 불가.
 3. **신약 실무는 OOD**: 새 타깃/세포에 진입할 때 baseline (seq+target embed) 만으로 r ~0.4 가 limit. 추가 데이터 (target mRNA context, in vivo PK, target accessibility) 없이는 -0.30 ~ -0.48 generalization gap 못 메움.
 4. **데이터 편향 검증의 중요성**: ASO 데이터에서 chem pattern × cell line 강한 상관 → ablation 효과를 정직하게 분리하려면 OOD 평가 시 categorical 마스킹 필수.

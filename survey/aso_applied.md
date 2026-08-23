@@ -1,6 +1,6 @@
-# ASO / siRNA 도메인 — 공고 직접 응용
+# ASO / siRNA 도메인 — 실무 직접 응용
 
-소바젠 공고는 ASO(Antisense Oligonucleotide) 후보의 효능·독성 예측. ASO·siRNA 특화 모델은 소분자 SOTA 대비 **데이터 빈약·벤치마크 미성숙** 이 특징. 따라서 소분자에서 검증된 방법론을 이식하는 접근이 지배적.
+대상 문제는 ASO(Antisense Oligonucleotide) 후보의 효능·독성 예측이다. ASO·siRNA 특화 모델은 소분자 SOTA 대비 **데이터 빈약·벤치마크 미성숙** 이 특징. 따라서 소분자에서 검증된 방법론을 이식하는 접근이 지배적.
 
 ## 1. ASO Efficacy — 대표 모델
 
@@ -88,7 +88,7 @@ siRNA는 ASO와 메커니즘 다르지만 (RISC-mediated cleavage vs RNase H), *
 
 - 단일 공개 대규모 ASO-screening 데이터셋은 없음. 주로 각 논문 supplementary.
 - ASOptimizer training set (IDO1 중심), Burel set (~1,500 gapmer), Stanley et al. 데이터 등을 **메타 수집** 해야 함.
-- 소바젠 in-house 데이터가 있다면 그게 가장 큰 자산 → 공고의 핵심 일 것.
+- 기업 in-house 데이터가 있다면 그것이 가장 큰 자산이며, 실무의 핵심이 된다.
 
 ## Sources
 - [ASOptimizer (Mol Ther NA 2024)](https://www.cell.com/molecular-therapy-family/nucleic-acids/fulltext/S2162-2531(24)00073-8)

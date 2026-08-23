@@ -38,7 +38,7 @@
 
 1. **"GDSC Pearson r 0.93" 같은 보고는 random split** — 실무 배포 성능(새 drug, 새 cell)과 무관. 논문/리더보드 수치 해석 시 **반드시 split 전략 확인**.
 2. **Drug generalization is the hardest**. Cell 은 expression embedding 으로 interpolate 되지만, drug 는 SMILES 공간이 이산적이고 mechanism 이 다양해 extrapolation 어려움. ASO/RNA 쪽 Stage 5/6 에서도 동일 함정 예상.
-3. **Unseen_cell split 에서 오믹스 embedding 의 위력 확인** — 17k → 128 PCA 로도 0.87 r 달성. 공고가 요구하는 "cell별 발현량 기반 효능 예측" 의 핵심 증거.
+3. **Unseen_cell split 에서 오믹스 embedding 의 위력 확인** — 17k → 128 PCA 로도 0.87 r 달성. 실무에서 요구되는 "cell별 발현량 기반 효능 예측" 의 핵심 증거.
 4. **Stage 3 의 MolFormer frozen 패턴이 완벽히 재활용됨** — drug 137개만 1초 내 임베딩, 이후 실험에서 재연산 불필요. 파운데이션 모델 frozen + cache 전략의 압승.
 
 ## 가설 검증
@@ -49,7 +49,7 @@
 | H2 unseen_drug r 하락 ≥ 0.15 | -0.15 | **-0.59** | ✅ 대폭 초과 (generalization gap 증명) |
 | H3 unseen_cell r 하락 ~0.10 | -0.10 | -0.06 | ✅ 부합 |
 
-## 공고 매핑
+## 실무 연결
 - ✅ **"세포별 DNA/RNA 발현량 기반 효능 예측"** — 정확히 이 task (Cell transcriptome → IC50)
 - ✅ **Omics data 분석** — PCA, scaling, 17k-gene 전사체 처리
 - ✅ **멀티모달 (화합물 SMILES + 세포 오믹스)** — drug + cell concat 아키텍처
@@ -69,4 +69,4 @@ PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe \
 # 또는 --split random / unseen_drug / unseen_cell
 ```
 
-## Stage 4 종료. 다음은 Stage 5 (ASO/siRNA efficacy) — 공고 본 직무 직접 재현.
+## Stage 4 종료. 다음은 Stage 5 (ASO/siRNA efficacy) — 핵심 직무 직접 재현.
